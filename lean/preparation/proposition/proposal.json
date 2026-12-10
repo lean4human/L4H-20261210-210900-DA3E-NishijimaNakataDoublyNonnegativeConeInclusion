@@ -1,0 +1,118 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $p,r,k_1,\\ldots,k_r$ be nonnegative integers. Put $n=p+\\sum_{j=1}^r(k_j+1)$ and\n$$\nK=\\mathbb R_+^p\\times\\prod_{j=1}^r\n\\bigl\\{(t,z)\\in\\mathbb R\\times\\mathbb R^{k_j}:\\|z\\|_2\\le t\\bigr\\}.\n$$\nA block with $k_j=0$ is a nonnegative half-line.",
+      "id": "product-domain",
+      "lean_fragment": "∀ (p r : ℕ) (k : Fin r → ℕ),\n    let ι := Fin p ⊕ (Σ j : Fin r, Option (Fin (k j)))\n    let cone : Set (ι → ℝ) :=\n      {y | (∀ i, 0 ≤ y (Sum.inl i)) ∧\n        ∀ j, Real.sqrt (∑ i : Fin (k j), y (Sum.inr ⟨j, some i⟩) ^ 2) ≤\n          y (Sum.inr ⟨j, none⟩)}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Define the Jordan square $q$ by squaring each orthant coordinate and mapping each second-order block $(t,z)$ to $(t^2+\\|z\\|_2^2,2tz)$.",
+      "id": "jordan-square",
+      "lean_fragment": "    let jsq : ι → MvPolynomial ι ℝ := fun\n      | Sum.inl i => X (Sum.inl i) ^ 2\n      | Sum.inr ⟨j, none⟩ => ∑ o : Option (Fin (k j)), X (Sum.inr ⟨j, o⟩) ^ 2\n      | Sum.inr ⟨j, some i⟩ => 2 * X (Sum.inr ⟨j, none⟩) * X (Sum.inr ⟨j, some i⟩)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $\\mathbb S^n$ for the real symmetric matrices, $\\mathbb S_+^n$ for the positive semidefinite ones, and $\\Sigma_{n,4}$ for the convex hull of squares of homogeneous real quadratic polynomials in $n$ variables.",
+      "id": "homogeneous-sos",
+      "lean_fragment": "    let sos4 : Set (MvPolynomial ι ℝ) :=\n      convexHull ℝ {f | ∃ θ : MvPolynomial ι ℝ, θ.IsHomogeneous 2 ∧ f = θ ^ 2}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Define the zeroth approximation and its trace dual by\n$$\n\\begin{aligned}\n\\mathcal K_{\\mathrm{NN},0}(K)\n  &=\\{A\\in\\mathbb S^n:q(x)^{\\mathsf T}Aq(x)\\in\\Sigma_{n,4}\\},\\\\\n\\mathrm{DNN}^{\\mathrm{NN}}(K)\n  &=\\{X\\in\\mathbb S^n:\\operatorname{tr}(XA)\\ge0\n       \\text{ for every } A\\in\\mathcal K_{\\mathrm{NN},0}(K)\\}.\n\\end{aligned}\n$$\nHere membership in $\\Sigma_{n,4}$ is a condition on the polynomial in $x$.",
+      "id": "nn-zeroth-approximation",
+      "lean_fragment": "    let quartic (A : Matrix ι ι ℝ) : MvPolynomial ι ℝ :=\n      ∑ a, ∑ b, C (A a b) * jsq a * jsq b\n    let knn0 : Set (Matrix ι ι ℝ) := {A | A.IsSymm ∧ quartic A ∈ sos4}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Define the zeroth approximation and its trace dual by\n$$\n\\begin{aligned}\n\\mathcal K_{\\mathrm{NN},0}(K)\n  &=\\{A\\in\\mathbb S^n:q(x)^{\\mathsf T}Aq(x)\\in\\Sigma_{n,4}\\},\\\\\n\\mathrm{DNN}^{\\mathrm{NN}}(K)\n  &=\\{X\\in\\mathbb S^n:\\operatorname{tr}(XA)\\ge0\n       \\text{ for every } A\\in\\mathcal K_{\\mathrm{NN},0}(K)\\}.\n\\end{aligned}\n$$\nHere membership in $\\Sigma_{n,4}$ is a condition on the polynomial in $x$.",
+      "id": "nn-trace-dual",
+      "lean_fragment": "    let dnnNN : Set (Matrix ι ι ℝ) :=\n      {Xm | Xm.IsSymm ∧ ∀ A ∈ knn0, 0 ≤ (Xm * A).trace}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $K^*$ be the dual under the standard Euclidean inner product and let $\\operatorname{Ext}(K^*)$ be the set of its nonzero extreme ray generators.",
+      "id": "dual-extreme-rays",
+      "lean_fragment": "    let dualCone : Set (ι → ℝ) := {u | ∀ y ∈ cone, 0 ≤ u ⬝ᵥ y}\n    let extremeRays : Set (ι → ℝ) :=\n      {s | s ∈ dualCone ∧ s ≠ 0 ∧ ∀ a ∈ dualCone, ∀ b ∈ dualCone, a + b = s →\n        ∃ c : ℝ, 0 ≤ c ∧ a = c • s}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The BD-type cone is\n$$\n\\mathrm{DNN}^{\\mathrm{BD}}(K)\n  =\\{X\\in\\mathbb S^n_+:Xs\\in K\n       \\text{ for every }s\\in\\operatorname{Ext}(K^*)\\}.\n$$",
+      "id": "bd-type-cone",
+      "lean_fragment": "    let dnnBD : Set (Matrix ι ι ℝ) :=\n      {Xm | Xm.PosSemidef ∧ ∀ s ∈ extremeRays, Xm *ᵥ s ∈ cone}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that for every direct product $K$ of a nonnegative orthant and finitely many second-order cones, the Nishijima–Nakata generalized doubly nonnegative cone is contained in the Burer–Dong generalized doubly nonnegative cone.\n$$\n\\mathrm{DNN}^{\\mathrm{NN}}(K)\\subseteq\\mathrm{DNN}^{\\mathrm{BD}}(K).\n$$",
+      "id": "conjecture-inclusion",
+      "lean_fragment": "    let dnnNN : Set (Matrix ι ι ℝ) :=\n      {Xm | Xm.IsSymm ∧ ∀ A ∈ knn0, 0 ≤ (Xm * A).trace}\n    let dnnBD : Set (Matrix ι ι ℝ) :=\n      {Xm | Xm.PosSemidef ∧ ∀ s ∈ extremeRays, Xm *ᵥ s ∈ cone}\n    dnnNN ⊆ dnnBD",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-f3da4c6a3ad609c69186764e98ab216040af0648",
+  "reading": {
+    "en": {
+      "contribution": "The registered proposition expresses the full product-cone inclusion using finite real coordinates, a polynomial Jordan square, the zeroth sum-of-squares approximation and its trace dual, and the positive-semidefinite cone preserving all dual extreme ray generators.",
+      "credit": "Mitsuhiro Nishijima and Kazuhide Nakata posed Conjecture 5.1 in their paper and established the single second-order cone case in Proposition 4.12. Burer and Dong introduced the BD-type cone. The pinned Trureturing Blueprint records a subsequent formal proof for product cones.",
+      "motivation": "The comparison of generalized doubly nonnegative cones determines the relative tightness of conic relaxations of generalized completely positive programs. The numerical experiments in Section 5.1 motivated the NN-to-BD inclusion conjecture for products of an orthant and second-order cones.",
+      "statement": "Prove that for every direct product $K$ of a nonnegative orthant and finitely many second-order cones, the Nishijima–Nakata generalized doubly nonnegative cone is contained in the Burer–Dong generalized doubly nonnegative cone.\n$$\n\\mathrm{DNN}^{\\mathrm{NN}}(K)\\subseteq\\mathrm{DNN}^{\\mathrm{BD}}(K).\n$$",
+      "title": "Nishijima–Nakata conjecture on generalized doubly nonnegative cone inclusion"
+    },
+    "zh": {
+      "contribution": "本站命题以有限实坐标、约当平方多项式、零阶平方和近似及其迹对偶、保持全部对偶极射线生成元的半正定矩阵精确表达原猜想的包含方向及全称范围。",
+      "credit": "Mitsuhiro Nishijima 与 Kazuhide Nakata 提出猜想 5.1，并在命题 4.12 证明单个二阶锥的情形。BD 型锥由 Burer 与 Dong 提出。固定版本的 Trureturing Blueprint 记录了后续直积锥形式化证明。",
+      "motivation": "广义双重非负锥的包含关系决定广义完全正规划中锥松弛的相对紧致程度。原论文第 5.1 节的数值实验促使作者提出非负正交锥与二阶锥直积上 NN 型包含于 BD 型的猜想。",
+      "statement": "证明对任意由非负正交锥与有限个二阶锥组成的直积 $K$，Nishijima–Nakata 型广义双重非负锥包含于 Burer–Dong 型广义双重非负锥，即\n$$\n\\mathrm{DNN}^{\\mathrm{NN}}(K)\\subseteq\\mathrm{DNN}^{\\mathrm{BD}}(K).\n$$",
+      "title": "Nishijima–Nakata 广义双重非负锥包含猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-210900-DA3E-NishijimaNakataDoublyNonnegativeConeInclusion",
+  "review_scope": {
+    "boundary_cases": "Zero spatial dimension is the half-line in Example 2.3. The pure orthant and pure second-order cone cases are explicitly discussed in Definitions 3.6–3.7 and Proposition 4.12. Empty total dimension has the unique empty matrix, which satisfies both cone predicates.",
+    "correspondence": {
+      "conclusion": "The final subset relation maps each and every member of the NN-type cone into the BD-type cone for the same product K. It is the inclusive relation in Conjecture 5.1 rather than a strictness classification or the comparison to the ZVP cone.",
+      "correspondence": "The complete decoded English statement and assumptions are continuous text in the frozen README and the Chinese translation is mathematically equivalent. Each of the definition clauses is anchored to a continuous fragment of the frozen Target.lean.",
+      "definitions": "Examples 2.2–2.3 and Section 4.1 specify the product Jordan square. Section 2.1 defines the Euclidean and trace pairings, extreme ray generators and homogeneous SOS sets. Theorem 3.5 at level zero and Definitions 3.6–3.7 specify the two cones.",
+      "hypotheses": "The source family consists of all finite products of the specified cones. The index type and universal parameters realize this family, including one-dimensional Lorentz factors, with symmetry included in the trace dual and positive semidefiniteness included in the BD cone.",
+      "reviewer": "site-review-8lt0xydt3e6Vqqg5mFjN706s8IZtkDC1q3cYx3fGqFI",
+      "scope": "The attributed original question is the full Conjecture 5.1. Proposition 4.12 is a special case. The positive-semidefinite-factor comparisons and higher-level hierarchy question in Section 6 are distinct research questions. The source has not answered the full Conjecture 5.1 in the pinned version.",
+      "source_statement": "Conjecture 5.1 in arXiv:2204.12119v4, Section 5.1, printed page 24, states the NN-type subset BD-type inclusion for a direct product of a nonnegative orthant and second-order cones. Section 4.1.2, p. 18, asks the equivalent counterexample-existence question."
+    },
+    "dependencies": "The frozen proposition defines the required cones directly using Mathlib finite indexing, real square roots, polynomial homogeneity and convex hulls, symmetry, trace and positive semidefiniteness. The later fixed proof uses the three unrestricted lemmas of the registered Trureturing development.",
+    "domains": "The index type has the cardinality of the total Euclidean dimension. Vectors and polynomial coefficients are real, symmetric matrices carry the trace pairing, and the dual cone uses the usual Euclidean dot product.",
+    "nonvacuity": "Every product admits the zero matrix in the NN-type dual. Nonempty coordinate choices give square tests and nontrivial mixed cone instances. There is no contradictory quantifier or additional condition restricting the conjecture.",
+    "preparer": "site-publication-f3da4c6a3ad609c69186764e98ab216040af0648",
+    "reviewer": "site-review-8lt0xydt3e6Vqqg5mFjN706s8IZtkDC1q3cYx3fGqFI",
+    "source_sha256": "79cd4241b01c19dac8e9fff0754726d4710cc5e706c6fbcaf88ab1a00ae4bc36",
+    "target_digest": "ac74d6547bed9f8a71aa4c2e62febf58ced3ff1f8054a4794b6030bf1ce2459b"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Mitsuhiro Nishijima",
+      "Kazuhide Nakata"
+    ],
+    "locator": "arXiv:2204.12119v4, Section 5.1, Conjecture 5.1, p. 24",
+    "path": "README.md",
+    "prior_credit": "Nishijima and Nakata posed the conjecture and proved the single second-order cone case in Proposition 4.12. The BD-type cone is due to Burer and Dong. The pinned Trureturing Blueprint records a Lean proof for products.",
+    "revision": "f3da4c6a3ad609c69186764e98ab216040af0648",
+    "sha256": "79cd4241b01c19dac8e9fff0754726d4710cc5e706c6fbcaf88ab1a00ae4bc36"
+  },
+  "source_digest": "79cd4241b01c19dac8e9fff0754726d4710cc5e706c6fbcaf88ab1a00ae4bc36",
+  "sources": {
+    "README.md": {
+      "sha256": "79cd4241b01c19dac8e9fff0754726d4710cc5e706c6fbcaf88ab1a00ae4bc36"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.LinearAlgebra.Matrix.PosDef\nimport Mathlib.RingTheory.MvPolynomial.Homogeneous\nimport Mathlib.Analysis.Convex.Hull\nimport Mathlib.Analysis.SpecialFunctions.Sqrt\n\nopen Matrix MvPolynomial\nopen scoped BigOperators\n\ndef wishpool_target_prop : Prop :=\n  ∀ (p r : ℕ) (k : Fin r → ℕ),\n    let ι := Fin p ⊕ (Σ j : Fin r, Option (Fin (k j)))\n    let cone : Set (ι → ℝ) :=\n      {y | (∀ i, 0 ≤ y (Sum.inl i)) ∧\n        ∀ j, Real.sqrt (∑ i : Fin (k j), y (Sum.inr ⟨j, some i⟩) ^ 2) ≤\n          y (Sum.inr ⟨j, none⟩)}\n    let dualCone : Set (ι → ℝ) := {u | ∀ y ∈ cone, 0 ≤ u ⬝ᵥ y}\n    let extremeRays : Set (ι → ℝ) :=\n      {s | s ∈ dualCone ∧ s ≠ 0 ∧ ∀ a ∈ dualCone, ∀ b ∈ dualCone, a + b = s →\n        ∃ c : ℝ, 0 ≤ c ∧ a = c • s}\n    let jsq : ι → MvPolynomial ι ℝ := fun\n      | Sum.inl i => X (Sum.inl i) ^ 2\n      | Sum.inr ⟨j, none⟩ => ∑ o : Option (Fin (k j)), X (Sum.inr ⟨j, o⟩) ^ 2\n      | Sum.inr ⟨j, some i⟩ => 2 * X (Sum.inr ⟨j, none⟩) * X (Sum.inr ⟨j, some i⟩)\n    let sos4 : Set (MvPolynomial ι ℝ) :=\n      convexHull ℝ {f | ∃ θ : MvPolynomial ι ℝ, θ.IsHomogeneous 2 ∧ f = θ ^ 2}\n    let quartic (A : Matrix ι ι ℝ) : MvPolynomial ι ℝ :=\n      ∑ a, ∑ b, C (A a b) * jsq a * jsq b\n    let knn0 : Set (Matrix ι ι ℝ) := {A | A.IsSymm ∧ quartic A ∈ sos4}\n    let dnnNN : Set (Matrix ι ι ℝ) :=\n      {Xm | Xm.IsSymm ∧ ∀ A ∈ knn0, 0 ≤ (Xm * A).trace}\n    let dnnBD : Set (Matrix ι ι ℝ) :=\n      {Xm | Xm.PosSemidef ∧ ∀ s ∈ extremeRays, Xm *ᵥ s ∈ cone}\n    dnnNN ⊆ dnnBD\n",
+    "state": "preparing",
+    "target_digest": "ac74d6547bed9f8a71aa4c2e62febf58ced3ff1f8054a4794b6030bf1ce2459b"
+  },
+  "target_id": "proposition"
+}
