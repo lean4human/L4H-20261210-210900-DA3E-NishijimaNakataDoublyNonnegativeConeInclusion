@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-210900-DA3E-NishijimaNakataDoublyNonnegativeConeInclusion",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Prove that for every direct product $K$ of a nonnegative orthant and finitely many second-order cones, the Nishijima–Nakata generalized doubly nonnegative cone is contained in the Burer–Dong generalized doubly nonnegative cone.\n$$\n\\mathrm{DNN}^{\\mathrm{NN}}(K)\\subseteq\\mathrm{DNN}^{\\mathrm{BD}}(K).\n$$",
+          "title": "Nishijima–Nakata conjecture on generalized doubly nonnegative cone inclusion",
+          "value": "The inclusion shows that the NN-type relaxation is at least as tight as the BD-type relaxation for generalized completely positive programs over these product cones."
+        },
+        "zh": {
+          "statement": "证明对任意由非负正交锥与有限个二阶锥组成的直积 $K$，Nishijima–Nakata 型广义双重非负锥包含于 Burer–Dong 型广义双重非负锥，即\n$$\n\\mathrm{DNN}^{\\mathrm{NN}}(K)\\subseteq\\mathrm{DNN}^{\\mathrm{BD}}(K).\n$$",
+          "title": "Nishijima–Nakata 广义双重非负锥包含猜想",
+          "value": "该包含关系说明，在这些直积锥上的广义完全正规划中，NN 型松弛至少与 BD 型松弛一样紧。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Mitsuhiro Nishijima",
+          "Kazuhide Nakata"
+        ],
+        "locator": "arXiv:2204.12119v4, Section 5.1, Conjecture 5.1, p. 24",
+        "path": "README.md",
+        "prior_credit": "Nishijima and Nakata posed the conjecture and proved the single second-order cone case in Proposition 4.12. The BD-type cone is due to Burer and Dong. The pinned Trureturing Blueprint records a Lean proof for products.",
+        "revision": "f3da4c6a3ad609c69186764e98ab216040af0648",
+        "sha256": "79cd4241b01c19dac8e9fff0754726d4710cc5e706c6fbcaf88ab1a00ae4bc36"
+      },
+      "state": "preparing",
+      "target_digest": "ac74d6547bed9f8a71aa4c2e62febf58ced3ff1f8054a4794b6030bf1ce2459b"
+    }
+  }
 }
