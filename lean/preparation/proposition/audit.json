@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "For k j = 0 the spatial sum is zero and the block is the half-line L^1 of Example 2.3. Missing orthant or Lorentz factors give pure products. The empty product is the zero-dimensional cone.",
+      "clause": "product-domain",
+      "conclusion": "The set built by cone is exactly the coordinate realization of the product K required in Conjecture 5.1.",
+      "definitions": "Fin p represents the orthant. Option (Fin (k j)) has a distinguished none time coordinate and k j spatial coordinates. The square root of the sum of spatial squares is the Euclidean norm.",
+      "dependencies": "The coordinate construction uses finite sums over Fin and Option and real square root for all natural dimensions in the statement.",
+      "hypotheses": "Each orthant coordinate is nonnegative and every block satisfies norm(z) ≤ t. These are precisely the product-cone membership requirements of Example 2.3 and Section 4.1.",
+      "nonvacuity": "The family includes, for example, p=1, r=1, k=2, so mixed products of genuinely higher-dimensional Lorentz cones and orthants are present. Zero belongs to each product.",
+      "quantifiers": "Every natural p and r and every Fin r-indexed family k of natural spatial dimensions are universally quantified. The coordinate type has exactly p + sum_j (k_j+1) elements.",
+      "scope_and_credit": "The product family comes from Nishijima and Nakata, Section 4.1 and Example 2.3 of arXiv:2204.12119v4. One-dimensional factors can also be viewed as additional orthant coordinates.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "In a half-line block there are no some components and the none component is just the time square. Empty index sets give the corresponding empty polynomial family.",
+      "clause": "jordan-square",
+      "conclusion": "The result is the coordinate polynomial form of x ◦ x from Examples 2.2 and 2.3 and the displayed direct-product square on page 12.",
+      "definitions": "The orthant rule is the coordinate square. For a Lorentz block the none component sums squares over Option, including the time square, and each some component is twice the time times its spatial coordinate.",
+      "dependencies": "MvPolynomial.X supplies the formal variables over the real field. Finite sums express the squared Euclidean norm and explicit multiplication expresses the other coordinates.",
+      "hypotheses": "The polynomial variables range over real coordinates of the ambient space E. The map is determined by the standard product Jordan algebra of Section 4.1.",
+      "nonvacuity": "For a nonzero time coordinate and zero spatial vector the time component is its square. Hence the definition includes nontrivial square maps in positive dimensions.",
+      "quantifiers": "The function jsq assigns a polynomial to every coordinate of the finite index type. Its three coordinate rules give the Jordan square of every ambient real vector.",
+      "scope_and_credit": "Nishijima and Nakata specify the Jordan products in Examples 2.2 and 2.3. Section 4.1 gives precisely their direct-product square.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero polynomial is homogeneous of degree two and its square belongs to the hull. For zero variables it gives the zero quartic, so the empty-dimensional instance remains meaningful.",
+      "clause": "homogeneous-sos",
+      "conclusion": "Membership in sos4 expresses the quartic sum-of-squares condition used for the zeroth level. The convex-hull definition matches the source literally.",
+      "definitions": "The set sos4 is the real convex hull of squares of homogeneous quadratic polynomials, exactly the source definition of Sigma_{n,4} at the end of Section 2.1.",
+      "dependencies": "The definition uses Mathlib MvPolynomial.IsHomogeneous and convexHull over the real scalar field. The hull is taken over polynomial elements.",
+      "hypotheses": "IsHomogeneous 2 imposes the degree of each squared polynomial, with the zero polynomial allowed. Coefficients are real and the variables are the ambient product coordinates.",
+      "nonvacuity": "When at least one coordinate exists the square of its quadratic monomial gives a nonzero element of sos4, in addition to the zero polynomial.",
+      "quantifiers": "All real multivariate polynomials theta with IsHomogeneous 2 are admitted, and the convex hull ranges over all their squares in the polynomial space indexed by the full coordinate type.",
+      "scope_and_credit": "The definition is from Nishijima and Nakata, Section 2.1, pp. 4–5, where Sigma^{n,2m} is the convex hull of theta squared for theta in H^{n,m}.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero matrix is symmetric and its quartic is zero. Empty matrix indices reduce the double sum to the zero polynomial and preserve the same definition.",
+      "clause": "nn-zeroth-approximation",
+      "conclusion": "The definition represents exactly the zeroth level of the NN hierarchy from Theorem 3.5, which is the cone dualized in Definition 3.6.",
+      "definitions": "The polynomial sum of A a b times jsq a times jsq b is q(x)^T A q(x). The set knn0 pairs symmetry of A with this polynomial belonging to sos4.",
+      "dependencies": "The real coefficient is embedded by C in the polynomial ring indexed by the product coordinates. The explicit type matches both Jordan-square factors and fixes the index left unresolved in the earlier CI run.",
+      "hypotheses": "Theorem 3.5 works in real symmetric matrices. Matrix.IsSymm supplies that requirement. At hierarchy level zero the norm factor is raised to the zeroth power and equals one.",
+      "nonvacuity": "The zero matrix is an admissible test, and a coordinate rank-one matrix gives a nonzero square test whenever the coordinate type is inhabited.",
+      "quantifiers": "For each real square matrix A indexed by the product coordinate type, the inner and outer sums run over every coordinate, and knn0 tests membership of every such A.",
+      "scope_and_credit": "Theorem 3.5, p. 9, of Nishijima and Nakata defines this hierarchy. The target uses its zeroth approximation as required by Conjecture 5.1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero matrix lies in the trace dual, since its trace pairing with every test is zero, and the same definition applies to zero-dimensional matrices.",
+      "clause": "nn-trace-dual",
+      "conclusion": "This is the dual cone in Definition 3.6, applied to the precise zeroth hierarchy set. The SOS membership is a condition on a polynomial in x.",
+      "definitions": "dnnNN consists of symmetric matrices Xm for which trace(Xm * A) is nonnegative for all A in knn0. For symmetric A this is the source trace inner product.",
+      "dependencies": "The trace uses Matrix multiplication over real entries and the knn0 definition. For symmetric matrices trace(Xm * A) equals the componentwise inner product from Section 2.1.",
+      "hypotheses": "The candidate symmetry and the test-matrix symmetry in knn0 implement the source ambient symmetric-matrix space. The inequality direction is greater than or equal to zero.",
+      "nonvacuity": "The left-hand cone always contains zero. The universal trace condition is meaningful even when the test set contains zero together with nonzero square tests.",
+      "quantifiers": "For each candidate real matrix Xm and every A in the zeroth NN approximation, the trace pairing with A is required to be nonnegative.",
+      "scope_and_credit": "Definition 3.6 on page 10 of the original paper takes the symmetric trace dual of the zeroth NN approximation directly.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The exclusion s ≠ 0 matches ray generators. Each half-line supplies its positive ray, and the zero-dimensional dual has no nonzero generators.",
+      "clause": "dual-extreme-rays",
+      "conclusion": "The extremeRays set is exactly the set of nonzero extreme-ray generators Ext(K*) from Section 2.1, which is the quantified set in Definition 3.7.",
+      "definitions": "The dual is defined using the Euclidean dot product. The nonzero condition and requirement that a is a nonnegative scalar multiple of s in every cone decomposition express generation of a one-dimensional face.",
+      "dependencies": "The dot product gives the standard finite real pairing. The decomposition test quantifies over both ordered pairs of summands, so exchanging the summands also makes the second summand a nonnegative multiple of the generator.",
+      "hypotheses": "The product cone is closed, convex and pointed. Its Euclidean dual is also a convex cone and the extremality test uses membership of both summands in that dual.",
+      "nonvacuity": "A single positive coordinate in a nonnegative orthant generates an extreme ray. The formal quantifier thus has genuine instances in the product family.",
+      "quantifiers": "Each u is in the dual precisely when the pairing with every cone vector y is nonnegative. For a potential extreme generator s every decomposition a+b=s with both summands in the dual is considered.",
+      "scope_and_credit": "Section 2.1, p. 4, defines the dual and extreme rays. The definitions are used by Burer and Dong in Definition 3.7 as cited by Nishijima and Nakata.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero is positive semidefinite and maps every extreme generator to zero in K. In the empty-dimensional case ray preservation is vacuous and the unique empty matrix is positive semidefinite.",
+      "clause": "bd-type-cone",
+      "conclusion": "The definition equals S_+^n intersect N(K) in Definition 3.7 with N(K) given by Xs in K for all s in Ext(K*).",
+      "definitions": "For real matrices, PosSemidef includes Hermitian symmetry and nonnegative quadratic forms. Matrix.mulVec applies Xm to the column vector s in product coordinates.",
+      "dependencies": "The imported Matrix.PosDef definition and matrix-vector product supply the positive-semidefinite and action predicates. The dual-ray and cone definitions have been checked separately.",
+      "hypotheses": "The right-hand side requires positive semidefiniteness and the stated ray-preservation condition as a conjunction. The source uses the same dual under the Euclidean pairing.",
+      "nonvacuity": "For a nonempty orthant the identity matrix is positive semidefinite and preserves the cone, so the formal right-hand side is meaningful beyond the zero candidate.",
+      "quantifiers": "Every candidate real square matrix Xm in the right-hand cone must be positive semidefinite, and every s generating an extreme ray of the dual cone must have its image in K.",
+      "scope_and_credit": "The BD-type definition is attributed to Burer and Dong [7, Section 4] by Nishijima and Nakata in Definition 3.7, p. 10. It is the destination of the original conjectured inclusion.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Example 2.3 explicitly permits the half-line. Proposition 4.12 confirms single Lorentz blocks including dimensions one and two, and the pure orthant case follows from Definitions 3.6–3.7. The zero-dimensional case is the harmless empty-matrix instance.",
+      "clause": "conjecture-inclusion",
+      "conclusion": "The exact conclusion is dnnNN ⊆ dnnBD, with NN on the left and BD on the right, as stated in Conjecture 5.1, p. 24.",
+      "definitions": "The left side is the trace dual of the zeroth homogeneous SOS approximation. The right side is the positive-semidefinite extreme-ray-preserving cone, with both defined at identical coordinates.",
+      "dependencies": "At the fixed Trureturing commit the local definitions match Defs. The named result has a positive spatial dimension premise. The supplied solution uses supporting declarations whose hypotheses allow every frozen dimension.",
+      "hypotheses": "Membership in the NN-type cone is the antecedent for each matrix. The natural parameters include zero spatial dimension and the chosen families are exactly the orthant and second-order products.",
+      "nonvacuity": "The left-hand cone contains zero for all parameters and the parameters include nontrivial mixed products. The conjecture is a full set inclusion and includes positive semidefiniteness and every dual extreme ray condition.",
+      "quantifiers": "For every allowed p, r and k and every matrix in dnnNN, set inclusion requires that very matrix to be in dnnBD. The product parameters are universally quantified at the start of the target.",
+      "scope_and_credit": "Conjecture 5.1 is posed by Mitsuhiro Nishijima and Kazuhide Nakata, arXiv:2204.12119v4, Section 5.1, p. 24. Proposition 4.12 is their special-case proof. The subsequent Trureturing proof is credited in the saved prior-solution reference.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "bed97c693f1c576e17c0388cd7d24601b085aa057b81908627e5e5aaf2c188d1",
+  "repository": "lean4human/L4H-20261210-210900-DA3E-NishijimaNakataDoublyNonnegativeConeInclusion",
+  "reviewer_operation": "site-review-HfsRk8u7C4UjbYTUUz0yM93c4pHcIOjMsMciBFtZOug",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The primary source states Conjecture 5.1 for products of a nonnegative orthant and second-order cones. The earlier question about a counterexample in Section 4.1.2 addresses the negation of this same inclusion. The eight anchored obligations cover the finite coordinate family, Jordan squares, homogeneous quartic sums of squares, the level-zero test, its symmetric trace dual, Euclidean dual extreme rays, the BD condition and the inclusion. Both decoded translations match the scope, definitions and direction of the source and Lean. The edit at line 27 specifies the polynomial index of the real coefficients. The paper proves the single-cone case in Proposition 4.12.",
+  "source_digest": "69e4aec6a29ac17bbc535bf6dd0952c5e4865dc44979cb420b6b2d4bc60f8ed4",
+  "target_id": "proposition"
+}
