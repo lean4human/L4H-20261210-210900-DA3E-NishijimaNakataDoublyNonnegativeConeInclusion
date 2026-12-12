@@ -24,7 +24,7 @@ def wishpool_target_prop : Prop :=
     let sos4 : Set (MvPolynomial ι ℝ) :=
       convexHull ℝ {f | ∃ θ : MvPolynomial ι ℝ, θ.IsHomogeneous 2 ∧ f = θ ^ 2}
     let quartic (A : Matrix ι ι ℝ) : MvPolynomial ι ℝ :=
-      ∑ a, ∑ b, C (A a b) * jsq a * jsq b
+      ∑ a, ∑ b, (C (A a b) : MvPolynomial ι ℝ) * jsq a * jsq b
     let knn0 : Set (Matrix ι ι ℝ) := {A | A.IsSymm ∧ quartic A ∈ sos4}
     let dnnNN : Set (Matrix ι ι ℝ) :=
       {Xm | Xm.IsSymm ∧ ∀ A ∈ knn0, 0 ≤ (Xm * A).trace}

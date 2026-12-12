@@ -44,3 +44,20 @@ The portal freezes the statement below and registers the exact [Lean target](../
       =\{X\in\mathbb S^n_+:Xs\in K
            \text{ for every }s\in\operatorname{Ext}(K^*)\}.
     $$
+
+## Source attribution
+
+Authors: Mitsuhiro Nishijima, Kazuhide Nakata
+
+Location: arXiv:2204.12119v4, Section 5.1, Conjecture 5.1, p. 24
+
+Nishijima and Nakata posed the conjecture and proved the single second-order cone case in Proposition 4.12. The BD-type cone is due to Burer and Dong. The pinned Trureturing Blueprint records a Lean proof for products.
+
+Previous manuscript commit: `f3da4c6a3ad609c69186764e98ab216040af0648`
+
+## 中文题面
+
+证明对任意由非负正交锥与有限个二阶锥组成的直积 $K$，Nishijima–Nakata 型广义双重非负锥包含于 Burer–Dong 型广义双重非负锥，即
+$$
+\mathrm{DNN}^{\mathrm{NN}}(K)\subseteq\mathrm{DNN}^{\mathrm{BD}}(K).
+$$
