@@ -32,11 +32,11 @@
         "locator": "arXiv:2204.12119v4, Section 5.1, Conjecture 5.1, p. 24",
         "path": "README.md",
         "prior_credit": "Nishijima and Nakata posed the conjecture and proved the single second-order cone case in Proposition 4.12. The BD-type cone is due to Burer and Dong. The pinned Trureturing Blueprint records a Lean proof for products.",
-        "revision": "f3da4c6a3ad609c69186764e98ab216040af0648",
-        "sha256": "79cd4241b01c19dac8e9fff0754726d4710cc5e706c6fbcaf88ab1a00ae4bc36"
+        "revision": "2fd065bec42de2fec55609bb67d7f55dbedb34a1",
+        "sha256": "69e4aec6a29ac17bbc535bf6dd0952c5e4865dc44979cb420b6b2d4bc60f8ed4"
       },
       "state": "preparing",
-      "target_digest": "ac74d6547bed9f8a71aa4c2e62febf58ced3ff1f8054a4794b6030bf1ce2459b"
+      "target_digest": "487df8c5e95350637cd773ac363ddc2a449ba61f7b97708e22b1de079c2b03d8"
     }
   }
 }
